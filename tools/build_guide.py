@@ -179,6 +179,8 @@ TEXT_W = PAGE_W - 2 * MARGIN
 def inline(text):
     """**굵게**, `코드`, [글](링크), *기울임* 을 ReportLab 마크업으로 바꾼다."""
     text = re.sub(r"\[([^\]]+)\]\((?!\s)[^)]*\)", r"\1", text)  # [글](링크) → 글
+    # **굵게** 를 먼저 표시해 둔다. (굵은 글 안에 `코드` 가 있어도 깨지지 않게)
+    text = re.sub(r"\*\*(.+?)\*\*", "\x01\\1\x02", text)
     parts = re.split(r"(``.+?``|`[^`]+`)", text)
     out = []
     for p in parts:

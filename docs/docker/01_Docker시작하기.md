@@ -81,15 +81,21 @@ Docker 를 배울 때 가장 중요한 두 단어다.
 
 ## 1-5. Docker Desktop 설치
 
-1. https://www.docker.com/products/docker-desktop 에서 **Download for Windows** 를 누른다.
-2. 설치 파일을 실행한다. **Use WSL 2 instead of Hyper-V** 가 체크되어 있는지 확인하고 진행한다.
-3. 설치가 끝나면 **재부팅**한다.
-4. 시작 메뉴에서 **Docker Desktop** 을 실행한다. 약관에 동의하고, 로그인 화면은 **Skip** 해도 된다.
-5. 왼쪽 아래 상태가 **Engine running**(초록) 이 되면 준비 완료.
+1. https://www.docker.com/products/docker-desktop 에서 **Download for Windows - AMD64** 를 누른다. (대부분의 PC. ARM 노트북이면 ARM64)
+2. 받은 `Docker Desktop Installer.exe` 를 실행한다. "이 앱이 디바이스를 변경하도록 허용하시겠어요?" 에는 **예**.
+3. 설정 화면에서 **Use WSL 2 instead of Hyper-V (recommended)** 가 체크되어 있는지 확인하고 **OK**. 설치에 몇 분 걸린다.
+4. **Close and restart**(또는 Close) 가 나오면 눌러서 PC 를 **다시 시작**한다.
+5. 시작 메뉴에서 **Docker Desktop** 을 실행한다.
+   - 서비스 약관(Subscription Service Agreement) → **Accept**
+   - 설정 추천 화면 → **Use recommended settings** → Finish
+   - 로그인·설문 화면 → **Skip** (또는 **Continue without signing in**). 계정 없이도 이 교안의 실습을 모두 할 수 있다.
+6. Docker Desktop 창 왼쪽 아래에 **Engine running**(초록) 이 보이고, 작업 표시줄 오른쪽 아래(^ 를 누르면 보이는 곳)에 **고래 아이콘**이 생기면 준비 완료.
 
-> 설치 중 **WSL 2 설치·업데이트가 필요하다**는 안내가 나오면, PowerShell 을 **관리자 권한**으로 열고 `wsl --install` (이미 있으면 `wsl --update`)을 실행한 뒤 재부팅한다. BIOS 에서 가상화(Virtualization)가 꺼져 있으면 켜야 하는 PC 도 있다. (부록 C)
+> 설치 중 **WSL 2 설치·업데이트가 필요하다**는 안내가 나오면, 시작 메뉴에서 PowerShell 을 **오른쪽 클릭 → 관리자 권한으로 실행** 하고 `wsl --install` (이미 있으면 `wsl --update`)을 실행한 뒤 재부팅한다. `Virtualization support not detected` 가 나오면 BIOS 에서 가상화(Virtualization)를 켜야 한다. (부록 C)
 
-설치를 확인한다.
+> **매번 할 일** 수업을 시작할 때마다 **Docker Desktop 을 먼저 실행**하고, Engine running 이 될 때까지(보통 10~30초) 기다린 다음 명령을 친다. PC 를 켤 때 자동으로 실행되게 하려면 Docker Desktop 의 **Settings → General → Start Docker Desktop when you sign in** 을 체크한다.
+
+설치를 확인한다. **VS Code 터미널**(또는 PowerShell)을 **새로 열고** 입력한다. (설치 전부터 열려 있던 창은 `docker` 명령을 못 찾을 수 있다)
 
 **[PS]**
 

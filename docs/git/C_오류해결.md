@@ -46,3 +46,14 @@
 | `fatal: repository '...' not found` | 주소 오타, 또는 비공개 저장소 권한 없음 | `git remote -v` 로 주소 확인 |
 | `refusing to merge unrelated histories` | GitHub 에서 README 를 만든 저장소에 로컬 저장소를 push 하려 함 | `git pull origin main --allow-unrelated-histories` → 충돌 해결 → `git push` |
 | `hint: You have divergent branches` | pull 방법이 설정되지 않음 | `git config --global pull.rebase false` 후 다시 `git pull` |
+| `GH007: Your push would publish a private email address` | GitHub 에서 이메일 비공개를 켰는데, 커밋의 이메일이 실제 주소임 | GitHub **Settings → Emails** 에 보이는 `숫자+아이디@users.noreply.github.com` 을 복사해 `git config --global user.email "그 주소"` → `git commit --amend --reset-author --no-edit` → 다시 push. (커밋이 여러 개면 GitHub Settings → Emails 의 **Block command line pushes that expose my email** 체크를 잠시 끈다) |
+| push 하는데 로그인 창 대신 `Username:` / `Password:` 를 물음 | 브라우저 로그인 창이 뜨지 않는 환경 | Username 에 아이디, Password 에 **개인 액세스 토큰**: GitHub **Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token**, `repo` 체크 → 만들어진 `ghp_...` 를 붙여 넣기 (화면에 안 보여도 붙여 넣어진 것) |
+
+## C-5. 터미널이 멈춘 것 같을 때
+
+| 증상 | 원인 | 해결 |
+|---|---|---|
+| `hint: Waiting for your editor to close the file...` 에서 멈춤 | Git 이 VS Code 에 메시지를 쓰라고 탭을 열어 둠 | VS Code 의 `COMMIT_EDITMSG` 또는 `MERGE_MSG` 탭에서 메시지를 확인·저장하고 **탭을 닫는다** |
+| 화면 맨 아래에 `:` 또는 `(END)` 가 보이고 멈춤 | `git log`, `git diff` 의 출력이 길어서 쪽 넘김 화면이 열림 | **q** 를 누른다 (스페이스바: 다음 쪽) |
+| 낯선 화면에 `~` 가 줄줄이 보이고 글자가 안 쳐짐 | 편집기가 Vim 으로 열림 (`core.editor` 미설정) | `Esc` → `:wq` → Enter (저장하고 나가기), 저장 없이 나가려면 `:q!`. 그다음 1장 1-6 의 `core.editor` 설정 |
+| 아무 반응이 없음 | 무언가 입력을 기다림 | **Ctrl+C** 로 멈추고 명령을 다시 확인 |

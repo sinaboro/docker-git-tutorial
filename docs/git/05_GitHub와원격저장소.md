@@ -24,7 +24,7 @@
 
 ## 5-2. GitHub 가입과 저장소 만들기
 
-1. https://github.com 에서 **Sign up** 으로 가입한다. (아이디는 저장소 주소에 들어가니 신중하게)
+1. https://github.com 에서 **Sign up** 으로 가입한다. 이메일 인증 메일이 오면 메일의 코드를 입력한다. (아이디는 저장소 주소에 들어가니 신중하게)
 2. 로그인한 뒤 오른쪽 위 **+ → New repository** 를 누른다.
 3. 다음처럼 입력하고 **Create repository** 를 누른다.
 
@@ -38,12 +38,14 @@
 
 ## 5-3. 내 저장소를 GitHub 에 올리기: remote, push
 
+VS Code 에서 `C:\study\my-diary` 를 열고 터미널에서 한다. 아래 명령의 `<아이디>` 는 **내 GitHub 아이디로 바꾼다.** (5-2 에서 저장소를 만든 뒤 GitHub 화면의 **Quick setup** 칸에 보이는 주소를 복사해 써도 된다)
+
 **[PS]**
 
 ```powershell
-cd ~\Desktop\my-diary
-# 1) 원격 저장소를 origin 이라는 이름으로 등록 (주소는 내 것으로)
-git remote add origin https://github.com/hong/my-diary.git
+cd C:\study\my-diary
+# 1) 원격 저장소를 origin 이라는 이름으로 등록
+git remote add origin https://github.com/<아이디>/my-diary.git
 
 # 2) 등록 확인
 git remote -v
@@ -54,6 +56,10 @@ origin	https://github.com/hong/my-diary.git (fetch)
 origin	https://github.com/hong/my-diary.git (push)
 ```
 
+(교안의 출력에서 `hong` 은 예시 아이디다. 내 화면에는 내 아이디가 보여야 한다)
+
+> 주소를 잘못 넣었다면 `git remote set-url origin https://github.com/<아이디>/my-diary.git` 으로 고친다.
+
 **[PS]**
 
 ```powershell
@@ -61,7 +67,13 @@ origin	https://github.com/hong/my-diary.git (push)
 git push -u origin main
 ```
 
-처음 push 하면 **GitHub 로그인 창**(브라우저)이 뜬다. **Sign in with your browser** 를 눌러 로그인하고 권한을 허락(Authorize)하면 된다. Windows 용 Git 에 들어 있는 **Git Credential Manager** 가 로그인 정보를 안전하게 기억하므로 **다음부터는 묻지 않는다.**
+처음 push 하면 **GitHub 로그인 창**이 뜬다.
+
+1. **Sign in with your browser** 를 누른다.
+2. 브라우저가 열리면 GitHub 에 로그인하고 **Authorize git-ecosystem**(권한 허락) 을 누른다.
+3. "Authentication Succeeded" 가 보이면 브라우저를 닫고 터미널로 돌아온다.
+
+Windows 용 Git 에 들어 있는 **Git Credential Manager** 가 로그인 정보를 안전하게 기억하므로 **다음부터는 묻지 않는다.**
 
 ```text
 To https://github.com/hong/my-diary.git
@@ -71,9 +83,9 @@ branch 'main' set up to track 'origin/main'.
 
 > 실제 GitHub 로 push 하면 이 앞에 `Enumerating objects...`, `Writing objects: 100%...` 처럼 파일을 보내는 진행 상황이 몇 줄 더 나온다. 마지막 줄들이 위와 같으면 성공이다.
 
-GitHub 의 저장소 페이지를 새로 고치면 파일과 커밋 기록이 올라와 있다.
+브라우저에서 GitHub 의 저장소 페이지를 **새로 고치면** `diary.md`, `profile.md`, `.gitignore` 와 커밋 기록(시계 모양 **commits**)이 올라와 있다.
 
-> **알아 두기** GitHub 는 2021년부터 push 할 때 **계정 비밀번호를 받지 않는다.** 로그인 창 대신 비밀번호를 묻는다면 비밀번호가 아니라 **개인 액세스 토큰(Personal Access Token)** 을 넣어야 한다. 대부분은 브라우저 로그인 창으로 해결되니, 그 창이 뜨게 하는 것이 가장 쉽다. (부록 C 오류 해결 참고)
+> **알아 두기** GitHub 는 push 할 때 **계정 비밀번호를 받지 않는다.** 로그인 창 대신 터미널에서 `Password:` 를 묻는다면 비밀번호가 아니라 **개인 액세스 토큰(Personal Access Token)** 을 넣어야 한다. `GH007: Your push would publish a private email address` 오류가 나면 이메일 공개 설정 문제다. 둘 다 부록 C 에 해결 방법이 있다.
 
 `-u` 로 짝을 지어 두었으므로 **두 번째부터는 그냥 `git push`** 만 치면 된다.
 
@@ -85,11 +97,13 @@ GitHub 의 저장소 페이지를 새로 고치면 파일과 커밋 기록이 �
 
 다른 컴퓨터(예: 학원 PC)에서 같은 저장소로 작업하려면 `git clone` 으로 통째로 복사해 온다.
 
+컴퓨터가 한 대뿐이어도 연습할 수 있다. **`C:\study\my-diary-2` 폴더를 "학원 PC"** 라고 생각하고 clone 한다. 원래 폴더 `C:\study\my-diary` 는 **"집 노트북"** 이다.
+
 **[PS]**
 
 ```powershell
-cd ~\Desktop
-git clone https://github.com/hong/my-diary.git my-diary-2
+cd C:\study
+git clone https://github.com/<아이디>/my-diary.git my-diary-2
 cd my-diary-2
 git log --oneline -3
 ```
@@ -102,19 +116,37 @@ done.
 22f7a7c 영문 이름 추가
 ```
 
-- 마지막 `my-diary-2` 는 만들 폴더 이름이다. 빼면 저장소 이름(`my-diary`)으로 만든다.
+- 마지막 `my-diary-2` 는 만들 폴더 이름이다. 빼면 저장소 이름(`my-diary`)으로 만든다. (여기서는 이미 `my-diary` 폴더가 있으므로 이름을 달리했다)
 - clone 한 저장소에는 `origin` 이 이미 등록되어 있고 main 도 짝이 지어져 있다. **바로 `git pull`, `git push` 를 쓸 수 있다.**
 - 남의 공개 저장소도 clone 할 수 있다. (push 는 권한이 있어야 한다)
 
+> 터미널은 지금 `C:\study\my-diary-2`(학원 PC)에 있다. 이 장에서는 두 폴더를 오가므로 **명령을 치기 전에 프롬프트의 폴더 이름을 꼭 확인**하자.
+
 ## 5-5. 최신 내용 받기: git pull 과 git fetch
 
-학원 PC(`my-diary-2`)에서 일기를 한 줄 쓰고 push 했다고 하자. 집 노트북(`my-diary`)에는 아직 그 커밋이 없다.
-
-**fetch 로 먼저 확인만** 해 볼 수 있다.
+**① 학원 PC 에서 일기를 쓰고 push 한다.** VS Code 탐색기에서는 `my-diary` 폴더만 보이므로, `my-diary-2` 의 파일은 **파일 → 파일 열기** 로 `C:\study\my-diary-2\diary.md` 를 열어 고친다. 맨 아래에 `- 5일차: 원격 저장소` 를 추가하고 저장한 뒤:
 
 **[PS]**
 
 ```powershell
+cd C:\study\my-diary-2
+git commit -am "5일차 기록(학원 PC)"
+git push
+```
+
+```text
+[main 3c199cc] 5일차 기록(학원 PC)
+ 1 file changed, 1 insertion(+)
+To https://github.com/hong/my-diary.git
+   983f62c..3c199cc  main -> main
+```
+
+**② 집 노트북으로 돌아온다.** 집 노트북(`my-diary`)에는 아직 그 커밋이 없다. **fetch 로 먼저 확인만** 해 볼 수 있다.
+
+**[PS]**
+
+```powershell
+cd C:\study\my-diary
 git fetch
 git status
 ```
@@ -127,7 +159,7 @@ Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
   (use "git pull" to update your local branch)
 ```
 
-"원격(origin/main)보다 커밋 1개가 뒤처졌다" 는 뜻이다. fetch 는 받아 오기만 했으므로 내 파일은 아직 그대로다. **pull 로 합친다.**
+"원격(origin/main)보다 커밋 1개가 뒤처졌다" 는 뜻이다. fetch 는 받아 오기만 했으므로 내 `diary.md` 에는 아직 5일차 줄이 없다. **pull 로 합친다.**
 
 **[PS]**
 
@@ -142,11 +174,41 @@ Fast-forward
  1 file changed, 1 insertion(+)
 ```
 
+이제 집 노트북의 `diary.md` 에도 `- 5일차: 원격 저장소` 줄이 생겼다.
+
 > **습관** 작업을 **시작하기 전에 `git pull`**, 작업이 **끝나면 `git push`**. 이 두 가지만 지켜도 충돌이 크게 줄어든다.
 
 ## 5-6. push 가 거절될 때
 
-다른 곳에서 먼저 push 한 커밋이 있는데, 그걸 받지 않고 내 커밋을 push 하면 **거절된다.**
+다른 곳에서 먼저 push 한 커밋이 있는데, 그걸 받지 않고 내 커밋을 push 하면 **거절된다.** 이 상황도 직접 만들어 보자.
+
+**① 집 노트북(`my-diary`)에서 커밋만 하고 push 는 아직 하지 않는다.** `diary.md` 맨 아래에 `- 6일차: push 거절 연습` 을 추가하고 저장한 뒤:
+
+**[PS]**
+
+```powershell
+cd C:\study\my-diary
+git commit -am "6일차 기록"
+```
+
+**② 학원 PC(`my-diary-2`)에서 다른 파일을 고쳐 먼저 push 한다.** `C:\study\my-diary-2\profile.md` 를 열어 맨 아래에 빈 줄과 `소감: 재미있다` 를 추가하고 저장한 뒤:
+
+**[PS]**
+
+```powershell
+cd C:\study\my-diary-2
+git commit -am "소감 추가"
+git push
+```
+
+**③ 집 노트북에서 push 한다.**
+
+**[PS]**
+
+```powershell
+cd C:\study\my-diary
+git push
+```
 
 ```text
 To https://github.com/hong/my-diary.git
@@ -163,9 +225,10 @@ hint: 'git pull' before pushing again.
 **[PS]**
 
 ```powershell
-git pull        # 원격의 커밋을 받아 내 커밋과 병합 (편집기가 열리면 저장 후 닫기)
-git push        # 이제 올라간다
+git pull        # 원격의 커밋을 받아 내 커밋과 병합
 ```
+
+양쪽에 새 커밋이 있으므로 4장의 3-way 병합처럼 **병합 커밋**이 만들어진다. VS Code 에 `MERGE_MSG` 탭이 열리면 그대로 **탭을 닫는다.**
 
 ```text
 Merge made by the 'ort' strategy.
@@ -173,7 +236,13 @@ Merge made by the 'ort' strategy.
  1 file changed, 2 insertions(+)
 ```
 
-pull 할 때 같은 줄을 서로 고쳤다면 4장과 똑같이 **충돌**이 난다. 해결 → add → commit → push 순서로 처리한다.
+**[PS]**
+
+```powershell
+git push        # 이제 올라간다
+```
+
+pull 할 때 같은 파일의 같은 줄을 서로 고쳤다면 4장과 똑같이 **충돌**이 난다. 충돌 해결 → `git add` → `git commit` → `git push` 순서로 처리한다.
 
 > **주의** 인터넷에서 `git push --force` 로 해결하라는 글을 볼 수 있다. 이 명령은 **원격의 남의 커밋을 지워 버린다.** 협업 중에는 절대 쓰지 않는다.
 
@@ -183,40 +252,20 @@ pull 할 때 같은 줄을 서로 고쳤다면 4장과 똑같이 **충돌**이 �
 
 ![GitHub Flow](../images/git_github_flow.png)
 
+혼자서도 이 흐름을 그대로 연습할 수 있다. 집 노트북(`my-diary`)에서 저장소 소개 문서 `README.md` 를 추가하는 일을 PR 로 해 보자.
+
+**① 최신 main 에서 브랜치 만들기**
+
 **[PS]**
 
 ```powershell
-# 1) 최신 main 에서 브랜치 만들기
+cd C:\study\my-diary
 git switch main
 git pull
 git switch -c feature/readme
-
-# 2) 작업하고 커밋 (README.md 를 만들어 저장소 소개를 쓴다)
-git add README.md
-git commit -m "README 추가"
-
-# 3) 브랜치를 GitHub 에 올리기
-git push -u origin feature/readme
 ```
 
-4. GitHub 저장소 페이지에 **Compare & pull request** 노란 띠가 나타난다. 누르고, 제목과 설명(무엇을·왜 바꿨는지)을 쓴 뒤 **Create pull request** 를 누른다.
-5. 동료가 **Files changed** 탭에서 바뀐 코드를 보고 줄마다 댓글을 달 수 있다(코드 리뷰). 고칠 것이 있으면 같은 브랜치에 커밋하고 push 하면 PR 에 자동으로 더해진다.
-6. 리뷰가 끝나면 **Merge pull request → Confirm merge**. GitHub 가 브랜치를 main 에 병합한다. **Delete branch** 로 원격 브랜치도 정리한다.
-7. 내 PC 로 돌아와 병합된 main 을 받고, 다 쓴 브랜치를 지운다.
-
-**[PS]**
-
-```powershell
-git switch main
-git pull
-git branch -d feature/readme
-```
-
-> **Pull Request(PR)** 는 "제 브랜치를 main 에 합쳐 주세요" 라는 **요청**이자, 병합 전에 코드를 함께 검토하는 **토론 공간**이다. (GitLab 에서는 Merge Request 라고 부른다)
-
-### README.md 쓰기
-
-GitHub 는 저장소 첫 화면에 `README.md` 를 보여 준다. 프로젝트의 얼굴이다. 마크다운으로 쓴다.
+**② 작업하고 커밋하기.** VS Code 에서 새 파일 `README.md` 를 만들어 아래 내용을 저장한다. GitHub 는 저장소 첫 화면에 `README.md` 를 보여 준다. 프로젝트의 얼굴이다.
 
 ```markdown
 # 나의 공부 일기
@@ -227,6 +276,45 @@ Git 을 연습하며 매일 공부한 내용을 기록하는 저장소입니다.
 - diary.md : 날짜별 공부 기록
 - profile.md : 자기소개
 ```
+
+**[PS]**
+
+```powershell
+git add README.md
+git commit -m "README 추가"
+```
+
+**③ 브랜치를 GitHub 에 올리기**
+
+**[PS]**
+
+```powershell
+git push -u origin feature/readme
+```
+
+**④ Pull Request 만들기.** 브라우저에서 GitHub 저장소 페이지를 새로 고치면 **Compare & pull request** 단추가 있는 노란 띠가 나타난다. (안 보이면 **Pull requests** 탭 → **New pull request** → compare 를 `feature/readme` 로)
+
+- 제목: `README 추가`
+- 설명: 무엇을·왜 바꿨는지 (`저장소 소개 문서를 추가했습니다`)
+- **Create pull request** 를 누른다.
+
+**⑤ 리뷰하기.** **Files changed** 탭에서 바뀐 내용을 볼 수 있다. 팀이라면 동료가 줄마다 댓글을 달아 의견을 준다(코드 리뷰). 고칠 것이 있으면 같은 브랜치에 커밋하고 push 하면 PR 에 자동으로 더해진다.
+
+**⑥ 병합하기.** **Merge pull request → Confirm merge** 를 누르면 GitHub 가 브랜치를 main 에 병합한다. 이어서 나타나는 **Delete branch** 로 GitHub 의 브랜치도 정리한다.
+
+**⑦ 내 PC 정리하기.** 병합은 GitHub 에서 일어났으므로, 내 PC 의 main 은 아직 모른다. 받아 오고, 다 쓴 브랜치를 지운다.
+
+**[PS]**
+
+```powershell
+git switch main
+git pull
+git branch -d feature/readme
+```
+
+이제 내 PC 의 main 에도 `README.md` 가 있다. 학원 PC(`my-diary-2`)에서도 `git pull` 하면 받아진다.
+
+> **Pull Request(PR)** 는 "제 브랜치를 main 에 합쳐 주세요" 라는 **요청**이자, 병합 전에 코드를 함께 검토하는 **토론 공간**이다. (GitLab 에서는 Merge Request 라고 부른다)
 
 ## 정리
 

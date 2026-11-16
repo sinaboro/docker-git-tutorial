@@ -129,8 +129,8 @@ __pycache__/
 **[PS]**
 
 ```powershell
-cd ~\Desktop\docker-git-tutorial\examples\04_flask
-docker build -t my-flask:1.0 .
+cd C:\study\docker-git-tutorial\examples\04_flask
+docker build -t my-flask:1.0 .         # 맨 끝의 점(.)까지 꼭 입력
 ```
 
 ```text
@@ -174,7 +174,7 @@ my-flask:1.0   a15df971f18e        197MB         48.2MB
 docker run -d -p 5000:5000 --name flask1 my-flask:1.0
 ```
 
-http://localhost:5000 을 열면 다음처럼 보인다.
+브라우저에서 http://localhost:5000 을 열면 다음처럼 보인다.
 
 ```text
 안녕하세요, Docker!
@@ -206,7 +206,15 @@ http://localhost:5001 →
 
 Docker 는 각 레이어를 **기억(캐시)** 해 둔다. 다시 빌드할 때 **바뀐 것이 없는 줄은 다시 실행하지 않고** 저장해 둔 레이어를 그대로 쓴다. 단, 어떤 줄이 바뀌면 **그 줄부터 아래는 모두 다시** 실행한다.
 
-`app.py` 의 인사말을 조금 고친 뒤 다시 빌드해 보자.
+소스를 조금 고친 뒤 다시 빌드해 보자. VS Code 에서 `examples\04_flask\app.py` 를 열고, 아래 줄의 인사말 끝에 ` (1.1)` 을 붙여 저장한다.
+
+```python
+    greeting = os.environ.get("GREETING", "안녕하세요, Docker! (1.1)")
+```
+
+> 파이썬은 **줄 앞의 빈칸(들여쓰기)** 이 문법이다. 따옴표 안의 글자만 고치고, 줄 앞의 빈칸 4칸은 건드리지 않는다.
+
+같은 폴더(`04_flask`)에서 새 태그 `1.1` 로 빌드한다.
 
 **[PS]**
 
@@ -224,7 +232,17 @@ docker build -t my-flask:1.1 .
  => exporting to image                                                    0.2s
 ```
 
-`CACHED` 가 붙은 단계는 다시 하지 않았다. 처음엔 10초 가까이 걸린 빌드가 **0.6초** 만에 끝났다.
+`CACHED` 가 붙은 단계는 다시 하지 않았다. 처음엔 10초 가까이 걸린 빌드가 **0.6초** 만에 끝났다. `app.py` 가 들어가는 `[5/5] COPY . .` 만 다시 실행되었다.
+
+새 이미지로 컨테이너를 띄워 바뀐 인사말을 확인한다. (5000, 5001 은 이미 쓰고 있으므로 5002 번)
+
+**[PS]**
+
+```powershell
+docker run -d -p 5002:5000 --name flask3 my-flask:1.1
+```
+
+http://localhost:5002 → `안녕하세요, Docker! (1.1)`. 반면 http://localhost:5000 (1.0 이미지로 만든 flask1)은 그대로 `안녕하세요, Docker!` 다. **이미지는 만들 때의 소스를 담아 두므로**, 소스를 고치면 이미지를 다시 빌드해야 반영된다.
 
 > **왜 requirements.txt 를 먼저 따로 복사할까?** 만약 `COPY . .` 를 먼저 하고 `RUN pip install` 을 그 뒤에 두면, `app.py` 한 글자만 고쳐도 `COPY . .` 가 바뀌므로 **pip install 까지 매번 다시** 실행된다. 자주 바뀌지 않는 것(라이브러리 설치)은 **위에**, 자주 바뀌는 것(소스 코드)은 **아래에** 두는 것이 Dockerfile 작성의 기본 요령이다.
 
@@ -253,7 +271,7 @@ a15df971f18e   11 seconds ago   CMD ["python" "app.py"]                         
 **[PS]**
 
 ```powershell
-docker rm -f flask1 flask2
+docker rm -f flask1 flask2 flask3      # 실습한 컨테이너 정리
 ```
 
 ## 4-7. 좋은 Dockerfile 을 위한 요령

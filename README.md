@@ -10,7 +10,8 @@ Git 과 Docker 를 **처음 배우는 사람**을 위한 수업 자료입니다.
 - 현장에서 **자주 쓰는 명령은 본문**에서 개념과 함께 자세히 설명하고, 가끔 쓰는 명령은 각 교안의 **부록 A(기타 명령어)** 에 모았습니다.
 - 개념은 **그림**으로 먼저 보여 줍니다 (`docs/images/`, 23장).
 - 교안의 명령 결과는 모두 실제로 실행해서 얻은 것입니다.
-- 각 교안의 부록: A 기타 명령어 · B 명령어 한눈에 보기 · C 자주 만나는 오류와 해결 · D 용어 풀이
+- 각 교안의 부록: A 기타 명령어 · B 명령어 한눈에 보기 · C 자주 만나는 오류와 해결 · D 용어 풀이 · E 확인 문제 풀이
+- 실습은 모두 `C:\study` 폴더에서 하며, 강사 없이 교안만 보고 따라 할 수 있도록 단계마다 명령과 화면을 적었습니다.
 
 ## 교안 목차
 
@@ -23,7 +24,7 @@ Git 과 Docker 를 **처음 배우는 사람**을 위한 수업 자료입니다.
 | [3장](docs/git/03_변경확인과되돌리기.md) | 변경 확인과 되돌리기 — `diff` `restore` `commit --amend` `revert` `reset` |
 | [4장](docs/git/04_브랜치와병합.md) | 브랜치와 병합 — `branch` `switch` `merge`, 충돌 해결 |
 | [5장](docs/git/05_GitHub와원격저장소.md) | GitHub 와 원격 저장소 — `clone` `push` `pull` `fetch`, Pull Request |
-| [부록](docs/git/A_기타명령어.md) | 기타 명령어(stash, tag, reflog, cherry-pick, rebase ...) · 요약 · 오류 · 용어 |
+| [부록](docs/git/A_기타명령어.md) | 기타 명령어(stash, tag, reflog, cherry-pick, rebase ...) · 요약 · 오류 · 용어 · 문제 풀이 |
 
 ### Docker 입문
 
@@ -35,7 +36,7 @@ Git 과 Docker 를 **처음 배우는 사람**을 위한 수업 자료입니다.
 | [4장](docs/docker/04_Dockerfile.md) | Dockerfile 로 나만의 이미지 — `build`, 레이어와 캐시 |
 | [5장](docs/docker/05_DockerCompose.md) | Docker Compose — `compose.yaml`, `up` `ps` `logs` `down` |
 | [6장](docs/docker/06_Git과함께쓰기.md) | 종합 실습 — Git 과 Docker 로 협업하기 |
-| [부록](docs/docker/A_기타명령어.md) | 기타 명령어(inspect, cp, network, push, prune ...) · 요약 · 오류 · 용어 |
+| [부록](docs/docker/A_기타명령어.md) | 기타 명령어(inspect, cp, network, push, prune ...) · 요약 · 오류 · 용어 · 문제 풀이 |
 
 ## 실습 파일
 
