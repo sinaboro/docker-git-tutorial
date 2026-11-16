@@ -1,0 +1,19 @@
+# Docker 교안 5장 실습: 컨테이너 두 개(web, redis)를 한 번에 띄우는 설정 파일
+# 실행:  docker compose up -d      정리:  docker compose down
+
+services:
+  web:                        # 서비스 이름 (= 같은 네트워크 안에서의 주소)
+    build: .                  # 이 폴더의 Dockerfile 로 이미지를 만든다
+    ports:
+      - "8000:5000"           # 내 PC 8000번 → 컨테이너 5000번
+    environment:
+      REDIS_HOST: redis       # app.py 가 접속할 Redis 주소
+    depends_on:
+      - redis                 # redis 를 먼저 시작한 뒤 web 을 시작한다
+  redis:
+    image: redis:8-alpine     # 이미 만들어진 공식 이미지를 그대로 쓴다
+    volumes:
+      - redis-data:/data      # 방문자 수를 볼륨에 저장 → down 해도 남는다
+
+volumes:
+  redis-data:                 # 이름 있는 볼륨 선언

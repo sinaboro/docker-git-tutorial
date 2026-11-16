@@ -1,0 +1,5 @@
+# 이미지에 넣지 않을 파일 목록 (.gitignore 와 같은 문법)
+__pycache__/
+*.pyc
+.venv/
+.git/
