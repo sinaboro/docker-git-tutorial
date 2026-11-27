@@ -32,7 +32,13 @@
 |---|---|
 | Repository name | `my-diary` |
 | Public / Private | 연습이니 아무거나 (Private 는 나만 보임) |
-| Add a README file | **체크하지 않는다** (이미 로컬에 저장소가 있으므로 빈 저장소로 만든다) |
+| Add README | **Off 그대로 둔다** (이미 로컬에 저장소가 있으므로 빈 저장소로 만든다) |
+
+![GitHub 의 Create a new repository 화면. 이름만 쓰고 나머지는 그대로 두고 Create repository](../images/scr_gh_new_repo.png)
+
+- 이름 칸 아래에 초록색 **`my-diary is available.`** 가 보이면 쓸 수 있는 이름이다. 빨간 글자가 나오면 이미 같은 이름의 저장소가 있다는 뜻이다.
+- 그림의 Owner 칸 `hong` 은 예시 아이디다. 내 화면에는 **내 GitHub 아이디**가 보인다.
+- 예전 GitHub 화면에서는 README 가 **Add a README file 체크 상자**였다. 지금 화면에서는 **Add README 스위치**다. 어느 쪽이든 **켜지 않는다.** (켜면 원격에 README 커밋이 먼저 생겨서 5-3 의 push 가 거절된다)
 
 만들고 나면 저장소 주소가 보인다: `https://github.com/<아이디>/my-diary.git`
 
@@ -161,6 +167,10 @@ Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
 
 "원격(origin/main)보다 커밋 1개가 뒤처졌다" 는 뜻이다. fetch 는 받아 오기만 했으므로 내 `diary.md` 에는 아직 5일차 줄이 없다. **pull 로 합친다.**
 
+![fetch 는 origin/main 이름표만 옮기고, pull 은 내 main 과 파일까지 옮긴다](../images/git_fetch_pull.png)
+
+그림의 보라색 **`origin/main`** 은 "GitHub 의 main 이 마지막으로 본 위치" 를 내 PC 에 적어 둔 이름표다. fetch 는 이 이름표만 앞으로 옮기고, 내가 일하는 **`main`** 과 폴더의 파일은 건드리지 않는다. 그래서 fetch 는 언제 해도 안전하다.
+
 **[PS]**
 
 ```powershell
@@ -221,6 +231,8 @@ hint: 'git pull' before pushing again.
 ```
 
 "원격에 내가 없는 작업이 있으니 먼저 `git pull` 하라" 는 뜻이다. 남의 작업을 덮어쓰지 않도록 Git 이 막아 준 것이다. 시키는 대로 하면 된다.
+
+![학원 PC 가 먼저 push 하면 집 노트북의 push 는 거절된다. pull 로 합친 뒤 다시 push](../images/git_push_rejected.png)
 
 **[PS]**
 

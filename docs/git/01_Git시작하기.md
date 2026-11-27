@@ -72,10 +72,20 @@ Git 과 Docker 는 대부분 **터미널**(명령을 글자로 입력하는 창)
 **VS Code 터미널 여는 법**
 
 1. VS Code 를 실행한다. (Git·VS Code 를 설치한 뒤에는 **VS Code 를 한 번 껐다가 다시** 켠다. 그래야 새로 설치한 `git` 명령을 찾는다)
-2. 위쪽 메뉴에서 **터미널 → 새 터미널** (단축키 ``Ctrl+` `` : 숫자 1 왼쪽의 ` 키)
+2. 위쪽 메뉴에서 **터미널 → 새 터미널** (단축키 ``Ctrl+` `` : 숫자 1 왼쪽의 ` 키). 한국어 언어 팩을 설치하지 않아 VS Code 가 **영어**로 보이면 같은 메뉴가 **Terminal → New Terminal** 이다.
 3. 아래쪽에 창이 열리고 `PS C:\Users\이름>` 같은 글자가 보인다. 이것을 **프롬프트**라고 부르며, `PS` 는 PowerShell 이라는 뜻이다. 이 뒤에 명령을 치고 Enter 를 누른다.
 
+![VS Code 위쪽 메뉴의 Terminal(터미널) → New Terminal(새 터미널). 그림은 영어 화면이다](../images/scr_vs_terminal_menu.png)
+
+![아래쪽에 열린 터미널. 프롬프트가 PS 로 시작하면 PowerShell 이다. 오른쪽 목록은 지금 열려 있는 터미널들](../images/scr_vs_terminal_ps.png)
+
+그림은 2장에서 `my-diary` 폴더를 연 뒤에 찍은 것이라 프롬프트가 `PS C:\study\my-diary>` 다. 지금은 `PS C:\Users\내이름>` 처럼 보이면 된다. 프롬프트 뒤의 회색 글자(`Type copilot ...`)는 VS Code 가 보여 주는 안내일 뿐이니 무시하고 명령을 치면 사라진다.
+
 > 오른쪽 위의 터미널 종류가 `powershell` 인지 확인한다. 다른 것(`cmd`, `bash`)이면 터미널 창 오른쪽 위 **+ 옆의 ▼ 단추 → PowerShell** 을 고른다. 시작 메뉴에서 **"PowerShell"** 을 검색해 따로 열어도 된다.
+
+![터미널이 cmd 로 열렸을 때: + 옆의 ▼ → PowerShell 을 고른다](../images/scr_vs_terminal_profile.png)
+
+그림처럼 프롬프트가 `PS` 없이 `C:\study\my-diary>` 로만 보이면 **명령 프롬프트(cmd)** 가 열린 것이다. 이 교안의 명령은 PowerShell 기준이므로 ▼ 를 눌러 **PowerShell** 을 고른다. 목록 맨 아래 **Select Default Profile**(기본 프로필 선택)에서 PowerShell 을 고르면 다음부터는 처음부터 PowerShell 로 열린다.
 
 설치가 잘 되었는지 확인한다.
 

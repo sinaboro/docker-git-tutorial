@@ -91,6 +91,10 @@ Docker 를 배울 때 가장 중요한 두 단어다.
    - 로그인·설문 화면 → **Skip** (또는 **Continue without signing in**). 계정 없이도 이 교안의 실습을 모두 할 수 있다.
 6. Docker Desktop 창 왼쪽 아래에 **Engine running**(초록) 이 보이고, 작업 표시줄 오른쪽 아래(^ 를 누르면 보이는 곳)에 **고래 아이콘**이 생기면 준비 완료.
 
+![Docker Desktop 첫 화면. 왼쪽 아래 Engine running 이 보이면 명령을 쳐도 된다](../images/scr_dk_engine.png)
+
+왼쪽 메뉴의 **Containers**(컨테이너), **Images**(이미지), **Volumes**(볼륨)는 앞으로 명령으로 만든 것을 **눈으로 확인**하는 곳이다. 오른쪽 위의 동그란 계정 단추는 로그인하지 않으면 **Sign in** 으로 보인다(그림은 가렸다). 로그인하지 않아도 된다.
+
 > 설치 중 **WSL 2 설치·업데이트가 필요하다**는 안내가 나오면, 시작 메뉴에서 PowerShell 을 **오른쪽 클릭 → 관리자 권한으로 실행** 하고 `wsl --install` (이미 있으면 `wsl --update`)을 실행한 뒤 재부팅한다. `Virtualization support not detected` 가 나오면 BIOS 에서 가상화(Virtualization)를 켜야 한다. (부록 C)
 
 > **매번 할 일** 수업을 시작할 때마다 **Docker Desktop 을 먼저 실행**하고, Engine running 이 될 때까지(보통 10~30초) 기다린 다음 명령을 친다. PC 를 켤 때 자동으로 실행되게 하려면 Docker Desktop 의 **Settings → General → Start Docker Desktop when you sign in** 을 체크한다.

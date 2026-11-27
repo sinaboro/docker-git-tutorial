@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 .env
 tools/fonts/
+tools/annot_base/
+tools/annot_preview/

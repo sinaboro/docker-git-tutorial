@@ -8,7 +8,8 @@ Git 과 Docker 를 **처음 배우는 사람**을 위한 수업 자료입니다.
 | **Docker 입문** (8시간, 6장) | 컨테이너 개념 · 이미지와 컨테이너 · 볼륨 · Dockerfile · Compose · Git 과 함께 쓰기 | [Docker_입문_학습교안.pdf](docs/Docker_입문_학습교안.pdf) | [docs/docker/](docs/docker/) |
 
 - 현장에서 **자주 쓰는 명령은 본문**에서 개념과 함께 자세히 설명하고, 가끔 쓰는 명령은 각 교안의 **부록 A(기타 명령어)** 에 모았습니다.
-- 개념은 **그림**으로 먼저 보여 줍니다 (`docs/images/`, 23장).
+- 개념은 **그림**으로 먼저 보여 줍니다 (`docs/images/`, 개념 그림 27장 + 실제 화면 캡처 21장).
+- VS Code·Docker Desktop·GitHub·브라우저의 **실제 화면**에 눌러야 할 곳을 분홍 상자로 표시했습니다 (`scr_*.png`, 개인 정보는 가림).
 - 교안의 명령 결과는 모두 실제로 실행해서 얻은 것입니다.
 - 각 교안의 부록: A 기타 명령어 · B 명령어 한눈에 보기 · C 자주 만나는 오류와 해결 · D 용어 풀이 · E 확인 문제 풀이
 - 실습은 모두 `C:\study` 폴더에서 하며, 강사 없이 교안만 보고 따라 할 수 있도록 단계마다 명령과 화면을 적었습니다.
@@ -59,7 +60,8 @@ docker compose up -d        # http://localhost:8000
 
 ```bash
 pip install reportlab matplotlib
-python tools/make_figures.py          # 그림 → docs/images/
+python tools/make_figures.py          # 개념 그림 → docs/images/ (D2CODING_DIR 에 D2Coding 글꼴 폴더)
+python tools/annotate.py              # 화면 캡처(tools/annot_base, 저장소 밖) → 가림·분홍 상자 → docs/images/scr_*.png
 python tools/build_guide.py           # 두 권 모두 (git 또는 docker 만 지정 가능)
 ```
 

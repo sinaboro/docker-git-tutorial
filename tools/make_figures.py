@@ -608,10 +608,114 @@ def final_workflow():
     save(fig, "final_workflow")
 
 
+# =====================================================================  더한 그림 (2026-11-27)
+def git_fetch_pull():
+    """fetch 는 origin/main 만 옮기고, pull 은 내 main(과 파일)까지 옮긴다."""
+    fig, ax = canvas(27, 11.5)
+    text(ax, 13.5, 11.0, "git fetch 와 git pull 은 '어디까지' 바꾸느냐가 다르다", 12, NAVY, True)
+    rows = [(8.1, "① fetch 전", False, False,
+             "학원 PC 가 GitHub 에 C 를 올렸다.\n집 노트북은 아직 C 를 모른다."),
+            (4.75, "② git fetch 후", True, False,
+             "C 를 받아 왔지만 내 main 과 파일은 그대로(B).\ngit status → behind 'origin/main' by 1 commit"),
+            (1.4, "③ git pull 후", True, True,
+             "pull = fetch + merge.\n내 main 도 C 로 옮겨 가고 파일도 바뀐다.")]
+    for y, title, fetched, pulled, note in rows:
+        box(ax, 0.4, y - 1.3, 26.2, 2.9, "", "grey", fill=False, lw=1.2)
+        text(ax, 2.6, y + 0.1, title, 11, NAVY, True)
+        for i, lab in enumerate(["A", "B"]):
+            commit(ax, 6.0 + i * 2.6, y, lab)
+            if i:
+                arrow(ax, 6.0 + i * 2.6 - 0.42, y, 6.0 + (i - 1) * 2.6 + 0.42, y, GREY, lw=1.4)
+        if fetched:
+            commit(ax, 11.2, y, "C", ORANGE)
+            arrow(ax, 10.78, y, 9.02, y, GREY, lw=1.4)
+        tag(ax, 11.2 if fetched else 8.6, y + 0.95, "origin/main", PURPLE, 8.5)
+        tag(ax, 11.2 if pulled else 8.6, y - 0.95, "main (내 것)", GREEN, 8.5)
+        text(ax, 13.6, y, note, 10, ha="left")
+    save(fig, "git_fetch_pull")
+
+
+def git_push_rejected():
+    """먼저 push 한 사람이 있으면 내 push 는 거절된다 → pull 로 합친 뒤 push."""
+    fig, ax = canvas(27, 11)
+    box(ax, 8.6, 7.3, 9.8, 3.2, "", "purple")
+    text(ax, 13.5, 9.9, "GitHub (origin)", 11.5, PURPLE, True)
+    commit(ax, 11.3, 8.5, "B")
+    commit(ax, 14.0, 8.5, "X", ORANGE)
+    arrow(ax, 13.58, 8.5, 11.72, 8.5, GREY, lw=1.4)
+    text(ax, 16.4, 8.5, "학원 PC 가\n먼저 올림", 9, ORANGE)
+    box(ax, 0.4, 0.5, 9.4, 4.6, "", "blue")
+    text(ax, 5.1, 4.4, "집 노트북 (my-diary)", 11, BLUE, True)
+    commit(ax, 3.8, 2.8, "B")
+    commit(ax, 6.5, 2.8, "Y", GREEN)
+    arrow(ax, 6.08, 2.8, 4.22, 2.8, GREY, lw=1.4)
+    text(ax, 5.1, 1.3, "X 를 모른 채 Y 를 커밋", 9.5, GREY)
+    box(ax, 17.2, 0.5, 9.4, 4.6, "", "orange")
+    text(ax, 21.9, 4.4, "학원 PC (my-diary-2)", 11, ORANGE, True)
+    commit(ax, 20.6, 2.8, "B")
+    commit(ax, 23.3, 2.8, "X", ORANGE)
+    arrow(ax, 22.88, 2.8, 21.02, 2.8, GREY, lw=1.4)
+    arrow(ax, 22.0, 5.1, 16.4, 7.3, ORANGE, "① push 성공", 10, loff=(1.6, 0.1))
+    arrow(ax, 6.2, 5.1, 9.6, 7.3, RED, "② push 거절!\n[rejected] (fetch first)", 10, loff=(-3.0, 0.4))
+    ax.plot([8.0], [6.25], marker="x", markersize=16, color=RED, mew=3)
+    box(ax, 10.4, 0.5, 6.2, 5.6, "", "green")
+    text(ax, 13.5, 5.4, "해결 순서", 11, GREEN, True)
+    text(ax, 13.5, 2.9, "③ git pull\n(X 를 받아 Y 와 병합)\n\n④ git push", 10.5)
+    save(fig, "git_push_rejected")
+
+
+def docker_image_name():
+    """이미지 이름 읽는 법: [레지스트리/][계정/]이름[:태그]"""
+    fig, ax = canvas(26, 8.5)
+    text(ax, 13, 8.0, "이미지 이름 읽는 법", 12.5, NAVY, True)
+    parts = [("docker.io/", "grey", "레지스트리 주소\n(생략하면 Docker Hub)"),
+             ("library/", "purple", "만든 사람(계정)\n(공식 이미지는 생략)"),
+             ("nginx", "blue", "이미지 이름\n(프로그램 이름)"),
+             (":latest", "orange", "태그 = 버전\n(생략하면 latest)")]
+    widths = [5.4, 4.4, 3.6, 4.4]
+    x = 0.8
+    for (s, col, note), w in zip(parts, widths):
+        box(ax, x, 4.4, w, 1.9, "", col)
+        ax.text(x + w / 2, 5.35, s, ha="center", va="center", fontsize=15, family=MONO, color=EDGE[col],
+                fontweight="bold")
+        text(ax, x + w / 2, 3.1, note, 9.5)
+        x += w + 0.3
+    box(ax, 20.6, 2.0, 4.8, 4.3, "", "green")
+    text(ax, 23.0, 5.7, "그래서", 10.5, GREEN, True)
+    ax.text(23.0, 3.9, "nginx\n=\nnginx:latest", ha="center", va="center", fontsize=10.5, family=MONO,
+            linespacing=1.35)
+    text(ax, 23.0, 2.45, "같은 이미지", 9.5, GREY)
+    text(ax, 13, 1.0, "예: postgres:18 → postgres 18 버전   ·   python:3.13-slim → python 3.13 의 작은(slim) 판",
+         9.5, GREY)
+    save(fig, "docker_image_name")
+
+
+def docker_run_anatomy():
+    """docker run -d -p 8080:80 --name web1 nginx 를 조각내어 읽기"""
+    fig, ax = canvas(27, 8.5)
+    text(ax, 13.5, 8.0, "docker run 명령 한 줄 뜯어 보기", 12.5, NAVY, True)
+    parts = [("docker run", "navy", "이미지로\n컨테이너를 만들고\n실행해라"),
+             ("-d", "grey", "뒤에서 실행\n(터미널을\n돌려받는다)"),
+             ("-p 8080:80", "orange", "내 PC 8080 →\n컨테이너 80\n(문 연결)"),
+             ("--name web1", "green", "컨테이너 이름\n(안 주면 아무\n이름이 붙는다)"),
+             ("nginx", "blue", "어떤 이미지로?\n(맨 끝에 쓴다)")]
+    widths = [5.0, 2.4, 5.0, 5.6, 3.6]
+    x = 1.0
+    for (s, col, note), w in zip(parts, widths):
+        box(ax, x, 4.6, w, 1.8, "", col)
+        ax.text(x + w / 2, 5.5, s, ha="center", va="center", fontsize=13.5, family=MONO, color=EDGE[col],
+                fontweight="bold")
+        text(ax, x + w / 2, 3.0, note, 9.5)
+        x += w + 0.35
+    text(ax, 13.5, 0.9, "옵션(-d, -p, --name ...)은 순서를 바꿔도 되지만, 이미지 이름은 항상 맨 끝", 10.5, RED, True)
+    save(fig, "docker_run_anatomy")
+
+
 if __name__ == "__main__":
     for fn in [git_why, git_vs_github, git_three_areas, git_file_status, git_commit_chain, git_branch,
                git_merge, git_conflict, git_remote, git_github_flow, git_undo,
                docker_why, docker_container_analogy, docker_vm_vs_container, docker_image_container,
                docker_architecture, docker_lifecycle, docker_port, docker_volume, docker_layers,
-               docker_build_flow, docker_compose, final_workflow]:
+               docker_build_flow, docker_compose, final_workflow,
+               git_fetch_pull, git_push_rejected, docker_image_name, docker_run_anatomy]:
         fn()

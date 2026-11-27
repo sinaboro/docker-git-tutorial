@@ -133,10 +133,7 @@ docker compose up -d
 
 처음에는 Python·Redis 이미지를 받고 빌드하느라 1~2분 걸릴 수 있다. 끝나면 브라우저에서 http://localhost:8000 을 열고 **새로 고칠(F5) 때마다** 숫자가 올라간다.
 
-```text
-방문자 카운터
-이 페이지는 3번 열렸습니다.
-```
+![compose 로 띄운 방문자 카운터. 처음 열면 1번, 새로 고칠 때마다 숫자가 1씩 올라간다](../images/scr_br_compose.png)
 
 | 옵션 | 뜻 |
 |---|---|
@@ -158,6 +155,10 @@ NAME                 IMAGE            COMMAND                   SERVICE   CREATE
 ```
 
 redis 는 `ports` 를 적지 않았으므로 바깥에 열려 있지 않다(`6379/tcp` 만 보임). web 만 쓰면 되므로 이것이 더 안전하다.
+
+![Docker Desktop 에서는 compose 로 띄운 컨테이너가 프로젝트 이름(05_compose) 아래에 묶여 보인다](../images/scr_dk_compose.png)
+
+Docker Desktop 의 **Containers** 에서는 `05_compose` 한 줄 아래에 `redis-1`, `web-1` 이 **묶여** 보인다(왼쪽 ∨ 를 눌러 펼친다). Port(s) 칸에 web-1 만 `8000:5000` 이 있고 redis-1 은 비어 있는 것이 위 `docker compose ps` 결과와 같다. 묶음 줄의 휴지통을 누르면 `docker compose down` 처럼 묶인 컨테이너를 한꺼번에 지운다. (그림 아래쪽 flask1, web2 는 앞 장에서 만든 컨테이너다)
 
 **[PS]**
 
