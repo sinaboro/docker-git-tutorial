@@ -42,6 +42,13 @@
 
 만들고 나면 저장소 주소가 보인다: `https://github.com/<아이디>/my-diary.git`
 
+![방금 만든 빈 저장소. Quick setup 칸의 주소를 오른쪽 복사 단추로 복사해 5-3 에서 쓴다](../images/scr_gh_quick_setup.png)
+
+- 저장소가 비어 있으면 파일 목록 대신 **Quick setup** 안내가 나온다. 정상이다.
+- **HTTPS** 가 골라진 상태의 주소를 쓴다. 오른쪽 끝 겹친 네모 단추를 누르면 주소가 복사된다.
+- 이름 옆의 **Private** 는 비공개 저장소라는 표시다. Public 으로 만들었으면 **Public** 으로 보인다.
+- 아래쪽의 `…or create a new repository on the command line` 명령들은 처음부터 새로 시작할 때 쓰는 것이다. 우리는 이미 로컬 저장소가 있으므로 5-3 의 명령만 친다.
+
 ## 5-3. 내 저장소를 GitHub 에 올리기: remote, push
 
 VS Code 에서 `C:\study\my-diary` 를 열고 터미널에서 한다. 아래 명령의 `<아이디>` 는 **내 GitHub 아이디로 바꾼다.** (5-2 에서 저장소를 만든 뒤 GitHub 화면의 **Quick setup** 칸에 보이는 주소를 복사해 써도 된다)
@@ -90,6 +97,10 @@ branch 'main' set up to track 'origin/main'.
 > 실제 GitHub 로 push 하면 이 앞에 `Enumerating objects...`, `Writing objects: 100%...` 처럼 파일을 보내는 진행 상황이 몇 줄 더 나온다. 마지막 줄들이 위와 같으면 성공이다.
 
 브라우저에서 GitHub 의 저장소 페이지를 **새로 고치면** `diary.md`, `profile.md`, `.gitignore` 와 커밋 기록(시계 모양 **commits**)이 올라와 있다.
+
+![push 한 뒤의 저장소 페이지. 내 PC 의 파일과 커밋 수가 그대로 보인다](../images/scr_gh_pushed.png)
+
+오른쪽 위 **N Commits**(시계 모양)를 누르면 `git log` 처럼 커밋 목록이 보인다. 커밋 수는 내가 한 실습만큼이라 그림과 달라도 된다. 아래쪽 초록색 **Add a README** 단추는 **누르지 않는다.** GitHub 에서 직접 커밋이 생겨서 내 PC 와 어긋나기 때문이다. README 는 5-7 에서 PR 로 추가한다.
 
 > **알아 두기** GitHub 는 push 할 때 **계정 비밀번호를 받지 않는다.** 로그인 창 대신 터미널에서 `Password:` 를 묻는다면 비밀번호가 아니라 **개인 액세스 토큰(Personal Access Token)** 을 넣어야 한다. `GH007: Your push would publish a private email address` 오류가 나면 이메일 공개 설정 문제다. 둘 다 부록 C 에 해결 방법이 있다.
 
@@ -306,13 +317,37 @@ git push -u origin feature/readme
 
 **④ Pull Request 만들기.** 브라우저에서 GitHub 저장소 페이지를 새로 고치면 **Compare & pull request** 단추가 있는 노란 띠가 나타난다. (안 보이면 **Pull requests** 탭 → **New pull request** → compare 를 `feature/readme` 로)
 
+![브랜치를 push 하면 저장소 첫 화면에 노란 띠가 생긴다. 오른쪽 Compare & pull request 를 누른다](../images/scr_gh_compare_banner.png)
+
+노란 띠는 push 한 뒤 **잠시(약 1시간)만** 보인다. 시간이 지나 사라졌으면 괄호 안의 방법으로 연다.
+
+![Open a pull request 화면. base 가 main, compare 가 내 브랜치인지 먼저 확인한다](../images/scr_gh_pr_form.png)
+
+맨 위 줄은 **"compare(feature/readme) 를 base(main) 에 합쳐 주세요"** 라는 뜻이다. 화살표(←) 방향대로 읽으면 된다. 옆의 초록 **Able to merge** 는 "충돌 없이 합칠 수 있다" 는 뜻이다. 제목 칸에는 커밋 메시지가 미리 들어가 있으니 필요하면 고친다.
+
 - 제목: `README 추가`
 - 설명: 무엇을·왜 바꿨는지 (`저장소 소개 문서를 추가했습니다`)
 - **Create pull request** 를 누른다.
 
 **⑤ 리뷰하기.** **Files changed** 탭에서 바뀐 내용을 볼 수 있다. 팀이라면 동료가 줄마다 댓글을 달아 의견을 준다(코드 리뷰). 고칠 것이 있으면 같은 브랜치에 커밋하고 push 하면 PR 에 자동으로 더해진다.
 
+![만들어진 PR(#1). 초록 Open 표시, 위쪽 탭, 아래쪽 Merge pull request 단추](../images/scr_gh_pr_open.png)
+
+PR 을 만들면 번호(`#1`)가 붙고 초록색 **Open** 상태가 된다. **Conversation** 탭은 의견을 주고받는 곳, **Commits** 는 이 PR 에 들어 있는 커밋, **Files changed** 는 바뀐 내용이다.
+
+![Files changed 탭. 초록 줄(+)이 추가된 줄이다. 3장의 git diff 와 같은 모양이다](../images/scr_gh_pr_files.png)
+
+> 처음 들어가면 "새 화면을 써 보라" 는 안내 상자가 위에 뜰 수 있다. **Dismiss**(또는 **Not now**) 를 눌러 닫으면 된다.
+
 **⑥ 병합하기.** **Merge pull request → Confirm merge** 를 누르면 GitHub 가 브랜치를 main 에 병합한다. 이어서 나타나는 **Delete branch** 로 GitHub 의 브랜치도 정리한다.
+
+![Merge pull request 를 누르면 병합 커밋 메시지 칸이 나온다. 그대로 두고 Confirm merge](../images/scr_gh_pr_confirm.png)
+
+GitHub 도 4장의 3-way 병합처럼 **병합 커밋**을 만든다. 메시지 칸의 `Merge pull request #1 from 아이디/feature/readme` 는 그대로 두면 된다. (그림에서 가린 줄은 커밋에 남을 내 GitHub 메일 주소다)
+
+![병합이 끝난 PR. 보라색 Merged 로 바뀌고, 오른쪽 Delete branch 로 GitHub 의 브랜치를 지운다](../images/scr_gh_pr_merged.png)
+
+상태가 보라색 **Merged** 로 바뀌면 끝이다. **Delete branch** 는 GitHub 에 있는 `feature/readme` 브랜치만 지운다. 내 PC 의 브랜치는 그대로 있으므로 ⑦ 에서 따로 지운다. (실수로 지웠다면 같은 자리의 **Restore branch** 로 되살릴 수 있다)
 
 **⑦ 내 PC 정리하기.** 병합은 GitHub 에서 일어났으므로, 내 PC 의 main 은 아직 모른다. 받아 오고, 다 쓴 브랜치를 지운다.
 
